@@ -9,9 +9,9 @@
   For production, send the phone to your own backend/serverless function, and keep the token there.
   The placeholders below are intentionally empty as requested.
 */
-const TELEGRAM_BOT_TOKEN = "";
-const TELEGRAM_CHAT_ID = "";
-const TRAINING_URL = "";
+const TELEGRAM_BOT_TOKEN = "8681797956:AAE5UgJw_zhhb-PEHlFS3lzKUWxVqDVIBGo";
+const TELEGRAM_CHAT_ID = "541619215";
+const TRAINING_URL = "https://uploadkon.ir/uploads/427417_2633-جمله-برای-شروع-مکالمه.pdf";
 
 const form = document.getElementById("leadForm");
 const phoneInput = document.getElementById("phone");

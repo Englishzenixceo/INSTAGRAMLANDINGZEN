@@ -1,104 +1,13 @@
-/*
-  Telegram configuration:
-  1) Put your bot token in TELEGRAM_BOT_TOKEN.
-  2) Put the destination chat ID in TELEGRAM_CHAT_ID.
-  3) Put the training URL in TRAINING_URL.
+/* توکن ربات هرگز داخل این فایل قرار نمی‌گیرد. */
+const API_ENDPOINT = "/api/lead";
+const form=document.getElementById("leadForm"), phoneInput=document.getElementById("phone"), statusEl=document.getElementById("status"), submitBtn=document.getElementById("submitBtn"), giftBox=document.getElementById("giftBox"), giftLink=document.getElementById("giftLink");
+function normalizePhone(v){v=v.replace(/[^\d+]/g,"");if(v.startsWith("+98"))v="0"+v.slice(3);else if(v.startsWith("98")&&v.length>=12)v="0"+v.slice(2);return v}
+function validPhone(v){return /^09\d{9}$/.test(v)}
+function status(msg,type="info"){statusEl.textContent=msg;statusEl.style.color=type==="error"?"#ff9f9f":type==="success"?"#78ffc9":"#79dcff"}
+form.addEventListener("submit",async e=>{e.preventDefault();const phone=normalizePhone(phoneInput.value);if(!validPhone(phone)){status("لطفاً یک شماره موبایل معتبر وارد کنید.","error");phoneInput.focus();return}submitBtn.disabled=true;submitBtn.classList.add("loading");status("در حال ثبت شماره…");try{const r=await fetch(API_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone})});const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok)throw new Error(d.error||"failed");status("شماره با موفقیت ثبت شد؛ هدیه شما آماده است.","success");if(d.trainingUrl){giftLink.href=d.trainingUrl;giftBox.hidden=false}else status("شماره ثبت شد؛ لینک هدیه هنوز تنظیم نشده است.","success")}catch(err){console.error(err);status("ثبت شماره انجام نشد؛ لطفاً دوباره تلاش کنید.","error")}finally{submitBtn.disabled=false;submitBtn.classList.remove("loading")}});
+phoneInput.addEventListener("input",()=>phoneInput.value=phoneInput.value.replace(/[^\d+]/g,""));
 
-  IMPORTANT:
-  A bot token should NOT be exposed in frontend JavaScript on a public GitHub Pages site.
-  For production, send the phone to your own backend/serverless function, and keep the token there.
-  The placeholders below are intentionally empty as requested.
-*/
-const TELEGRAM_BOT_TOKEN = "8681797956:AAE5UgJw_zhhb-PEHlFS3lzKUWxVqDVIBGo";
-const TELEGRAM_CHAT_ID = "541619215";
-const TRAINING_URL = "https://uploadkon.ir/uploads/427417_2633-جمله-برای-شروع-مکالمه.pdf";
-
-const form = document.getElementById("leadForm");
-const phoneInput = document.getElementById("phone");
-const statusEl = document.getElementById("status");
-const submitBtn = document.getElementById("submitBtn");
-
-function normalizePhone(value) {
-  const digits = value.replace(/[^\d+]/g, "");
-  if (digits.startsWith("+98")) return "0" + digits.slice(3);
-  if (digits.startsWith("98") && digits.length >= 12) return "0" + digits.slice(2);
-  return digits;
-}
-
-function isValidIranMobile(phone) {
-  return /^09\d{9}$/.test(phone);
-}
-
-function setStatus(message, type = "info") {
-  statusEl.textContent = message;
-  statusEl.style.color =
-    type === "error" ? "#ff9c9c" :
-    type === "success" ? "#7dffca" : "#79dcff";
-}
-
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-
-  const phone = normalizePhone(phoneInput.value);
-
-  if (!isValidIranMobile(phone)) {
-    setStatus("لطفاً یک شماره موبایل معتبر وارد کنید.", "error");
-    phoneInput.focus();
-    return;
-  }
-
-  submitBtn.disabled = true;
-  setStatus("در حال ثبت شماره…");
-
-  /*
-    Recommended production flow:
-    fetch("/api/lead", {
-      method: "POST",
-      headers: {"Content-Type":"application/json"},
-      body: JSON.stringify({ phone })
-    })
-  */
-
-  if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
-    setStatus("اتصال ربات هنوز تنظیم نشده است. توکن و Chat ID را در بخش امن سرور قرار دهید.", "error");
-    submitBtn.disabled = false;
-    return;
-  }
-
-  try {
-    const text = `📥 لید جدید از لندینگ پیج\n📱 شماره: ${phone}`;
-
-    const response = await fetch(
-      `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,
-      {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({
-          chat_id: TELEGRAM_CHAT_ID,
-          text
-        })
-      }
-    );
-
-    if (!response.ok) throw new Error("Telegram request failed");
-
-    setStatus("شماره با موفقیت ثبت شد. در حال انتقال به آموزش…", "success");
-
-    if (TRAINING_URL) {
-      setTimeout(() => {
-        window.location.href = TRAINING_URL;
-      }, 500);
-    } else {
-      setStatus("شماره ثبت شد؛ لینک آموزش هنوز در کد تنظیم نشده است.", "success");
-    }
-  } catch (error) {
-    console.error(error);
-    setStatus("ثبت شماره انجام نشد. لطفاً دوباره تلاش کنید.", "error");
-  } finally {
-    submitBtn.disabled = false;
-  }
-});
-
-phoneInput.addEventListener("input", () => {
-  phoneInput.value = phoneInput.value.replace(/[^\d+]/g, "");
-});
+const owl=document.getElementById("owl");let timer;
+const rand=(a,b)=>Math.random()*(b-a)+a;
+function fly(){clearTimeout(timer);const w=innerWidth,h=innerHeight,x=rand(5,Math.max(6,w-205)),y=rand(4,Math.max(5,h-225)),d=rand(4200,7800),r=rand(-9,9);owl.style.transition=`transform ${d}ms cubic-bezier(.22,.75,.18,1)`;owl.style.transform=`translate3d(${x}px,${y}px,0) rotate(${r}deg)`;timer=setTimeout(fly,d+120)}
+addEventListener("resize",fly);owl.style.transform="translate3d(7vw,9vh,0) rotate(-4deg)";setTimeout(fly,900);

@@ -1,62 +1,62 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="دریافت فوری آموزش هدیه">
-  <title>آموزش هدیه | دریافت فوری</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>آموزش هدیه | دریافت فوری</title>
+<link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <div class="neon-lines" aria-hidden="true"></div>
-  <div class="stars" aria-hidden="true"></div>
+<div class="background" aria-hidden="true"><div class="grid"></div><div class="beam beam-a"></div><div class="beam beam-b"></div><div class="particles"></div></div>
 
-  <main class="hero">
-    <div class="content-card">
-      <div class="badge">🎁 آموزش هدیه ویژه</div>
-      <h1>برای دریافت فوری این آموزش هدیه<br><span>لطفاً شماره‌تونو وارد کنید</span></h1>
-      <p class="subtitle">بلافاصله پس از ثبت شماره، لینک آموزش برای شما ارسال خواهد شد.</p>
+<main class="page">
+<section class="card" aria-labelledby="title">
+<div class="badge"><span>✦</span> آموزش هدیه ویژه</div>
+<h1 id="title">برای دریافت فوری این آموزش هدیه<strong>لطفاً شماره‌تونو وارد کنید</strong></h1>
+<p class="subtitle">شماره شما با امنیت ثبت می‌شود و پس از تأیید، لینک آموزش برایتان نمایش داده خواهد شد.</p>
+<form id="leadForm" novalidate>
+<label for="phone">شماره موبایل</label>
+<div class="input-box"><span class="input-icon">☎</span><input id="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="15" placeholder="مثلاً 09123456789" required></div>
+<button id="submitBtn" type="submit"><span class="btn-label">دریافت فوری آموزش</span><span class="arrow">←</span><span class="spinner"></span></button>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<div id="giftBox" class="gift-box" hidden>
+  <div class="gift-title">🎁 لینک اینه:</div>
+  <a id="giftLink" class="gift-link" href="#" target="_blank" rel="noopener noreferrer">دریافت هدیه</a>
+</div>
+</form>
+<div class="trust-row"><span>🔒 اطلاعات شما محفوظ است</span><span>⚡ ارسال فوری</span><span>✓ بدون دردسر</span></div>
+</section>
+</main>
 
-      <form id="leadForm" class="lead-form" novalidate>
-        <label for="phone">شماره موبایل</label>
-        <div class="input-wrap">
-          <span class="phone-icon">☎</span>
-          <input id="phone" name="phone" type="tel" inputmode="numeric"
-                 autocomplete="tel" placeholder="مثلاً 09123456789"
-                 maxlength="15" required>
-        </div>
-        <button type="submit" id="submitBtn">
-          <span>دریافت فوری آموزش</span>
-          <b>←</b>
-        </button>
-        <p id="status" class="status" role="status"></p>
-      </form>
-
-      <div class="trust">
-        <span>🔒 اطلاعات شما محفوظ است</span>
-        <span>⚡ ارسال فوری</span>
-        <span>✓ بدون دردسر</span>
-      </div>
-    </div>
-  </main>
-
-  <div id="owl" class="owl" aria-hidden="true">
-    <div class="owl-glow"></div>
-    <div class="owl-body">
-      <div class="ear left"></div><div class="ear right"></div>
-      <div class="head">
-        <div class="eye-area left-eye"><div class="eye"><i></i></div></div>
-        <div class="eye-area right-eye"><div class="eye"><i></i></div></div>
-        <div class="beak"></div>
-        <div class="cheek c1"></div><div class="cheek c2"></div>
-      </div>
-      <div class="belly"></div>
-      <div class="wing left-wing"></div>
-      <div class="wing right-wing"></div>
-      <div class="foot left-foot"></div><div class="foot right-foot"></div>
-    </div>
-  </div>
-
-  <script src="script.js"></script>
+<div id="owl" class="owl" aria-hidden="true">
+<div class="owl-aura"></div><div class="owl-shadow"></div>
+<svg class="owl-svg" viewBox="0 0 240 270" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="body" cx="42%" cy="25%" r="80%"><stop stop-color="#f7fcff"/><stop offset=".42" stop-color="#d8e8f0"/><stop offset="1" stop-color="#718a9b"/></radialGradient>
+<radialGradient id="face" cx="50%" cy="35%" r="70%"><stop stop-color="#fff"/><stop offset=".72" stop-color="#dcebf3"/><stop offset="1" stop-color="#a6bbc7"/></radialGradient>
+<linearGradient id="wing" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#e8f5fb"/><stop offset=".5" stop-color="#9db4c2"/><stop offset="1" stop-color="#526b7c"/></linearGradient>
+<linearGradient id="beak" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffd15a"/><stop offset="1" stop-color="#ed8d08"/></linearGradient>
+<filter id="soft"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+<ellipse cx="120" cy="247" rx="55" ry="8" fill="#020914" opacity=".35" filter="url(#soft)"/>
+<path d="M67 114C50 143 48 203 78 228C94 242 146 242 162 228C192 203 190 143 173 114Z" fill="url(#body)"/>
+<path d="M58 78L54 25Q83 38 96 69Z" fill="#879eac"/><path d="M182 78L186 25Q157 38 144 69Z" fill="#879eac"/>
+<path d="M54 89C54 42 82 25 120 25C158 25 186 42 186 89C186 129 163 151 120 151C77 151 54 129 54 89Z" fill="url(#face)" stroke="#8aa1af" stroke-width="2"/>
+<circle cx="88" cy="91" r="36" fill="#fff" stroke="#718999" stroke-width="5"/><circle cx="152" cy="91" r="36" fill="#fff" stroke="#718999" stroke-width="5"/>
+<circle cx="90" cy="94" r="18" fill="#162b3d"/><circle cx="150" cy="94" r="18" fill="#162b3d"/>
+<circle cx="84" cy="87" r="6" fill="#fff"/><circle cx="144" cy="87" r="6" fill="#fff"/>
+<path d="M67 61Q87 48 104 61M136 61Q153 48 173 61" fill="none" stroke="#5f7788" stroke-width="6" stroke-linecap="round"/>
+<path d="M110 102L120 119L130 102L120 111Z" fill="url(#beak)"/>
+<path d="M104 121Q120 137 136 121Q133 145 120 146Q107 145 104 121Z" fill="#f4a2b6"/>
+<path d="M110 127Q120 133 130 127" fill="none" stroke="#9d5369" stroke-width="2" stroke-linecap="round"/>
+<ellipse cx="66" cy="119" rx="15" ry="8" fill="#ffb6c8" opacity=".65"/><ellipse cx="174" cy="119" rx="15" ry="8" fill="#ffb6c8" opacity=".65"/>
+<ellipse cx="120" cy="183" rx="54" ry="55" fill="#eef8fc" opacity=".92"/>
+<path d="M87 170Q120 192 153 170M82 188Q120 213 158 188M88 207Q120 228 152 207" fill="none" stroke="#b3c8d3" stroke-width="4" opacity=".65" stroke-linecap="round"/>
+<g class="wing wing-left"><path d="M60 140C30 145 18 170 27 204C35 226 54 235 71 221C85 209 88 183 80 160Z" fill="url(#wing)" stroke="#60798a" stroke-width="2"/><path d="M42 160Q55 183 64 208M31 172Q47 195 58 217M53 153Q67 178 72 198" fill="none" stroke="#d8e8ef" stroke-width="3" opacity=".7" stroke-linecap="round"/></g>
+<g class="wing wing-right"><path d="M180 140C210 145 222 170 213 204C205 226 186 235 169 221C155 209 152 183 160 160Z" fill="url(#wing)" stroke="#60798a" stroke-width="2"/><path d="M198 160Q185 183 176 208M209 172Q193 195 182 217M187 153Q173 178 168 198" fill="none" stroke="#d8e8ef" stroke-width="3" opacity=".7" stroke-linecap="round"/></g>
+<path d="M84 224q-16 4-18 14q12 7 28-2q10 9 21 0q-4-12-31-12Z" fill="url(#beak)"/><path d="M156 224q16 4 18 14q-12 7-28-2q-10 9-21 0q4-12 31-12Z" fill="url(#beak)"/>
+</svg>
+</div>
+<script src="./script.js"></script>
 </body>
 </html>

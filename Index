@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="دریافت فوری آموزش هدیه">
+  <title>آموزش هدیه | دریافت فوری</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="neon-lines" aria-hidden="true"></div>
+  <div class="stars" aria-hidden="true"></div>
+
+  <main class="hero">
+    <div class="content-card">
+      <div class="badge">🎁 آموزش هدیه ویژه</div>
+      <h1>برای دریافت فوری این آموزش هدیه<br><span>لطفاً شماره‌تونو وارد کنید</span></h1>
+      <p class="subtitle">بلافاصله پس از ثبت شماره، لینک آموزش برای شما ارسال خواهد شد.</p>
+
+      <form id="leadForm" class="lead-form" novalidate>
+        <label for="phone">شماره موبایل</label>
+        <div class="input-wrap">
+          <span class="phone-icon">☎</span>
+          <input id="phone" name="phone" type="tel" inputmode="numeric"
+                 autocomplete="tel" placeholder="مثلاً 09123456789"
+                 maxlength="15" required>
+        </div>
+        <button type="submit" id="submitBtn">
+          <span>دریافت فوری آموزش</span>
+          <b>←</b>
+        </button>
+        <p id="status" class="status" role="status"></p>
+      </form>
+
+      <div class="trust">
+        <span>🔒 اطلاعات شما محفوظ است</span>
+        <span>⚡ ارسال فوری</span>
+        <span>✓ بدون دردسر</span>
+      </div>
+    </div>
+  </main>
+
+  <div id="owl" class="owl" aria-hidden="true">
+    <div class="owl-glow"></div>
+    <div class="owl-body">
+      <div class="ear left"></div><div class="ear right"></div>
+      <div class="head">
+        <div class="eye-area left-eye"><div class="eye"><i></i></div></div>
+        <div class="eye-area right-eye"><div class="eye"><i></i></div></div>
+        <div class="beak"></div>
+        <div class="cheek c1"></div><div class="cheek c2"></div>
+      </div>
+      <div class="belly"></div>
+      <div class="wing left-wing"></div>
+      <div class="wing right-wing"></div>
+      <div class="foot left-foot"></div><div class="foot right-foot"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
